@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext (http://) is allowed ONLY for these local development hosts.
+     Everything else must use HTTPS. Add your own campus/LAN host here if it differs. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.19.1.21</domain>  <!-- StudentWebHost -->
+        <domain includeSubdomains="false">10.0.2.2</domain>    <!-- host PC from Android emulator -->
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

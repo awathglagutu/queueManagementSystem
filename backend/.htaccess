@@ -1,0 +1,15 @@
+# Block direct access to internal folders and database files (Apache).
+Options -Indexes
+<FilesMatch "\.(sqlite|sqlite3|db|sql|log)$|^config(\.local)?\.php$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_alias.c>
+    RedirectMatch 403 ^.*/(data|lib|routes|database|tests)/.*$
+</IfModule>
+
+# Pass the Authorization header through to PHP on hosts that strip it.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
